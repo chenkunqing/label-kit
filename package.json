@@ -1,0 +1,54 @@
+{
+  "name": "@chenkunqing/label-kit",
+  "version": "0.1.0",
+  "description": "Reusable label/tagging utilities extracted from Keep Clone",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chenkunqing/label-kit.git"
+  },
+  "homepage": "https://github.com/chenkunqing/label-kit#readme",
+  "bugs": {
+    "url": "https://github.com/chenkunqing/label-kit/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "engines": {
+    "node": ">=18"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist/**/*",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "clean": "node -e \"import('node:fs').then(fs => fs.rmSync('dist', { recursive: true, force: true }))\"",
+    "build": "npm run clean && npx tsc -p tsconfig.build.json",
+    "check": "npx tsc -p tsconfig.json",
+    "demo": "npm run build && node ./demo/minimal-demo.mjs",
+    "pack:preview": "npm pack --dry-run",
+    "prepublishOnly": "npm run build && npm run check && npm run pack:preview"
+  },
+  "keywords": [
+    "label",
+    "tag",
+    "hashtag",
+    "typescript"
+  ],
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0"
+  }
+}
